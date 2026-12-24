@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Population Comparison: Taiwan and South Korea (2015–2025)</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f3f5f8;color:#172033}
+main{max-width:1000px;margin:36px auto;padding:28px;background:white;border-radius:14px;box-shadow:0 4px 18px #0001}
+h1,h2{text-align:center}.sub{text-align:center;color:#667085}
+.chart{margin:34px 0;padding:12px}.text{line-height:1.7}.note{font-size:.9rem;color:#667085}
+canvas{max-height:430px}
+</style>
+</head>
+<body><main>
+<h1>Population Comparison</h1>
+<p class="sub">Taiwan vs South Korea (2015–2025)</p>
+<section class="chart"><h2>1. Total Population</h2><canvas id="populationChart"></canvas></section>
+<section class="chart"><h2>2. Population Index (2015 = 100)</h2><canvas id="indexChart"></canvas></section>
+<section class="text">
+<h2>Results and Interpretation</h2>
+<h3>Taiwan</h3>
+<p>Taiwan's mid-year population increased slightly between 2015 and 2019, then generally declined. Across the 2015–2025 endpoints, it decreased by approximately 113,238 people (0.48%).</p>
+<h3>South Korea</h3>
+<p>South Korea's population increased to a high point in 2020 and was lower by 2025. However, the 2025 population remained approximately 669,617 people (1.31%) higher than in 2015.</p>
+<h3>Comparison</h3>
+<p>South Korea had about 2.21 times Taiwan's population in 2025. The index chart helps compare relative change without allowing the difference in population size to dominate the visual comparison.</p>
+<h3>Limitations</h3>
+<p>Total population alone cannot prove population aging or explain the causes of change. Further analysis would require age structure, births, deaths, and migration data. The two sources may use different national estimation procedures.</p>
+</section>
+<p class="note">Sources: Taiwan Ministry of the Interior mid-year population series; World Bank, Population, total (SP.POP.TOTL), Korea, Rep. Values are in persons; charts show millions or an index.</p>
+</main>
+<script>
+const years = [2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
+const taiwan = [23462914,23515945,23555522,23580080,23596027,23582179,23468275,23319977,23342541,23410331,23349676];
+const korea = [51014947,51217803,51361911,51585058,51764822,51836239,51769539,51672569,51712619,51751065,51684564];
+const colors = {tw:'#2563eb',kr:'#ea580c'};
+function makeChart(id, datasets, yTitle) {
+  new Chart(document.getElementById(id), {
+    type:'line',
+    data:{labels:years,datasets:datasets},
+    options:{responsive:true,maintainAspectRatio:true,interaction:{mode:'index',intersect:false},
+      plugins:{legend:{position:'bottom'}},
+      scales:{x:{title:{display:true,text:'Year'}},y:{title:{display:true,text:yTitle}}}}
+  });
+}
+makeChart('populationChart',[
+ {label:'Taiwan (millions)',data:taiwan.map(v=>v/1e6),borderColor:colors.tw,tension:.25},
+ {label:'South Korea (millions)',data:korea.map(v=>v/1e6),borderColor:colors.kr,tension:.25}
+],'Population (millions)');
+makeChart('indexChart',[
+ {label:'Taiwan',data:taiwan.map(v=>v/taiwan[0]*100),borderColor:colors.tw,tension:.25},
+ {label:'South Korea',data:korea.map(v=>v/korea[0]*100),borderColor:colors.kr,tension:.25}
+],'Index (2015 = 100)');
+</script></body></html>
